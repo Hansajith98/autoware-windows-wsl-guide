@@ -1,5 +1,33 @@
 # Autoware Development Environment on Windows 11 using WSL2, Docker, VS Code, and CARLA
 
+## What This Guide Solves
+
+Setting up Autoware on Windows using WSL2, Docker, and CARLA can be difficult due to compatibility issues, GPU integration problems, ROS 2 dependencies, container configuration, and simulator communication errors.
+
+This guide provides a complete step-by-step workflow for building a stable Autoware development and simulation environment on Windows 11.
+
+The guide helps solve:
+
+- WSL2 installation and Linux environment setup
+- Docker Desktop integration with WSL2
+- NVIDIA GPU support inside Docker containers
+- VS Code Dev Container configuration
+- ROS 2 Humble development environment setup
+- Autoware workspace creation and build process
+- CARLA simulator integration with Autoware
+- Common dependency and build failures
+- DDS/network communication issues
+- Container rebuild and recovery workflows
+- Reproducible development environment configuration
+
+This documentation is intended for:
+- students
+- robotics developers
+- autonomous driving researchers
+- ROS 2 beginners
+- Autoware contributors
+- Windows users transitioning to Linux-based robotics development
+
 ---
 
 # 1. Introduction
