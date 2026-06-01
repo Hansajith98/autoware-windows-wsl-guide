@@ -8,25 +8,26 @@ This guide provides a complete step-by-step workflow for building a stable Autow
 
 The guide helps solve:
 
-- WSL2 installation and Linux environment setup
-- Docker Desktop integration with WSL2
-- NVIDIA GPU support inside Docker containers
-- VS Code Dev Container configuration
-- ROS 2 Humble development environment setup
-- Autoware workspace creation and build process
-- CARLA simulator integration with Autoware
-- Common dependency and build failures
-- DDS/network communication issues
-- Container rebuild and recovery workflows
-- Reproducible development environment configuration
+* WSL2 installation and Linux environment setup
+* Docker Desktop integration with WSL2
+* NVIDIA GPU support inside Docker containers
+* VS Code Dev Container configuration
+* ROS 2 Humble development environment setup
+* Autoware workspace creation and build process
+* CARLA simulator integration with Autoware
+* Common dependency and build failures
+* DDS/network communication issues
+* Container rebuild and recovery workflows
+* Reproducible development environment configuration
 
 This documentation is intended for:
-- students
-- robotics developers
-- autonomous driving researchers
-- ROS 2 beginners
-- Autoware contributors
-- Windows users transitioning to Linux-based robotics development
+
+* Students
+* Robotics developers
+* Autonomous driving researchers
+* ROS 2 beginners
+* Autoware contributors
+* Windows users transitioning to Linux-based robotics development
 
 ---
 
@@ -41,7 +42,7 @@ This document describes a complete development and simulation environment for ru
 * Docker Desktop
 * Visual Studio Code Dev Containers
 * ROS 2 Humble
-* CARLA simulator
+* CARLA Simulator
 
 The environment supports:
 
@@ -143,7 +144,7 @@ CARLA Vehicle Motion
 
 # 5. Prerequisites
 
-Before beginning installation, ensure:
+Before beginning installation, ensure the following requirements are met:
 
 * Windows virtualization is enabled
 * BIOS virtualization extensions are enabled
@@ -155,9 +156,9 @@ Before beginning installation, ensure:
 
 # 6. Host Environment Setup
 
-# Enable Virtualization
+## Enable Virtualization
 
-## Verify BIOS Virtualization
+### Verify BIOS Virtualization
 
 Open Windows Task Manager:
 
@@ -171,7 +172,7 @@ Navigate to:
 Performance → CPU
 ```
 
-Verify:
+Verify the following status:
 
 ```text
 Virtualization: Enabled
@@ -179,26 +180,23 @@ Virtualization: Enabled
 
 If virtualization is disabled:
 
-1. Restart the computer
-
-2. Enter BIOS/UEFI setup
-
+1. Restart the computer.
+2. Enter the BIOS/UEFI setup.
 3. Enable:
 
    * Intel VT-x
    * AMD-V
-
-4. Save changes and reboot the system
+4. Save changes and reboot the system.
 
 ---
 
-# Install WSL2
+## Install WSL2
 
-## Install WSL
+### Install WSL
 
 Open Windows PowerShell as Administrator.
 
-## Run in Windows PowerShell
+#### Run in Windows PowerShell
 
 ```powershell
 wsl --install
@@ -206,16 +204,16 @@ wsl --install
 
 This command automatically:
 
-* enables the WSL feature
-* installs WSL2
-* downloads the default Linux distribution
-* configures required virtualization components
+* Enables the WSL feature
+* Installs WSL2
+* Downloads the default Linux distribution
+* Configures required virtualization components
 
-Restart the system after installation completes.
+Restart the system after the installation completes.
 
 ---
 
-# Install Ubuntu
+## Install Ubuntu
 
 After restarting Windows, install Ubuntu 22.04 LTS from the Microsoft Store.
 
@@ -227,11 +225,11 @@ Launch Ubuntu from the Windows Start Menu after installation.
 
 ---
 
-## Verify WSL Installation
+### Verify WSL Installation
 
 Open Windows PowerShell.
 
-## Run in Windows PowerShell
+#### Run in Windows PowerShell
 
 ```powershell
 wsl --status
@@ -258,7 +256,7 @@ Ubuntu    Running         2
 
 ---
 
-# Install NVIDIA Drivers on Windows Host
+## Install NVIDIA Drivers on Windows Host
 
 > [!NOTE]
 > This section is required only for systems with NVIDIA GPUs.
@@ -271,13 +269,13 @@ When using:
 * Docker Desktop
 * VS Code Dev Containers
 
-the Linux container accesses GPU resources through the Windows NVIDIA driver.
+The Linux container accesses GPU resources through the Windows NVIDIA driver.
 
-NVIDIA drivers should **NOT** be installed inside the Dev Container.
+NVIDIA drivers should **not** be installed inside the Dev Container.
 
 ---
 
-## Download NVIDIA Drivers
+### Download NVIDIA Drivers
 
 Download and install the latest NVIDIA driver for your GPU from:
 
@@ -287,11 +285,11 @@ Restart Windows after installation completes.
 
 ---
 
-## Verify GPU Access in WSL2
+### Verify GPU Access in WSL2
 
 Open the Ubuntu WSL terminal.
 
-## Run inside Ubuntu (WSL)
+#### Run inside Ubuntu (WSL)
 
 ```bash
 nvidia-smi
@@ -305,13 +303,13 @@ If GPU support is correctly configured, the command should display:
 
 ---
 
-# Configure Ubuntu
+## Configure Ubuntu
 
-## Update System Packages
+### Update System Packages
 
 Open the Ubuntu WSL terminal.
 
-## Run inside Ubuntu (WSL)
+#### Run inside Ubuntu (WSL)
 
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -319,15 +317,15 @@ sudo apt update && sudo apt upgrade -y
 
 This updates:
 
-* package indexes
-* installed packages
-* security patches
+* Package indexes
+* Installed packages
+* Security patches
 
 ---
 
-# Install Essential Development Tools
+## Install Essential Development Tools
 
-## Run inside Ubuntu (WSL)
+### Run inside Ubuntu (WSL)
 
 ```bash
 sudo apt install -y \
@@ -344,7 +342,7 @@ sudo apt install -y \
 
 ---
 
-## Package Overview
+### Package Overview
 
 | Package         | Purpose            |
 | --------------- | ------------------ |
@@ -356,9 +354,9 @@ sudo apt install -y \
 
 ---
 
-# Configure Git
+## Configure Git
 
-## Run inside Ubuntu (WSL)
+### Run inside Ubuntu (WSL)
 
 ```bash
 git config --global user.name "Your Name"
@@ -367,7 +365,7 @@ git config --global user.email "you@example.com"
 
 ---
 
-## Verify Git Configuration
+### Verify Git Configuration
 
 ```bash
 git config --list
@@ -379,7 +377,7 @@ Expected output should display the configured username and email.
 
 # 7. Docker Environment Setup
 
-# Install Docker Desktop
+## Install Docker Desktop
 
 Download and install Docker Desktop for Windows from:
 
@@ -387,14 +385,14 @@ Download and install Docker Desktop for Windows from:
 
 During installation:
 
-* enable the WSL2 backend
-* enable Ubuntu integration if prompted
+* Enable the WSL2 backend
+* Enable Ubuntu integration if prompted
 
 Restart Windows if requested by the installer.
 
 ---
 
-# Configure Docker Desktop for WSL2
+## Configure Docker Desktop for WSL2
 
 Launch Docker Desktop.
 
@@ -421,10 +419,10 @@ Apply changes and restart Docker Desktop if requested.
 
 ---
 
-# Enable Docker Integration in WSL2
+## Enable Docker Integration in WSL2
 
-> The following steps are adapted from the official Docker documentation:  
-> https://docs.docker.com/desktop/features/wsl/
+> The following steps are adapted from the official Docker documentation:
+> [https://docs.docker.com/desktop/features/wsl/](https://docs.docker.com/desktop/features/wsl/)
 
 Docker Desktop allows Docker commands to run directly from the Ubuntu WSL terminal.
 
@@ -437,11 +435,11 @@ This enables:
 
 ---
 
-## Verify WSL Distribution Version
+### Verify WSL Distribution Version
 
 Open Windows PowerShell.
 
-## Run in Windows PowerShell
+#### Run in Windows PowerShell
 
 ```powershell
 wsl.exe -l -v
@@ -455,11 +453,11 @@ VERSION 2
 
 ---
 
-## Upgrade Distribution to WSL2
+### Upgrade Distribution to WSL2
 
 If the Ubuntu distribution is not using WSL2:
 
-## Run in Windows PowerShell
+#### Run in Windows PowerShell
 
 ```powershell
 wsl.exe --set-version <distribution name> 2
@@ -473,11 +471,11 @@ wsl.exe --set-version Ubuntu 2
 
 ---
 
-## Set WSL2 as Default Version
+### Set WSL2 as Default Version
 
 Configure future Linux distributions to use WSL2 by default.
 
-## Run in Windows PowerShell
+#### Run in Windows PowerShell
 
 ```powershell
 wsl.exe --set-default-version 2
@@ -485,13 +483,13 @@ wsl.exe --set-default-version 2
 
 ---
 
-## Configure Default WSL Distribution
+### Configure Default WSL Distribution
 
 Docker Desktop integrates with the default WSL distribution.
 
 Set Ubuntu as the default distribution if required.
 
-## Run in Windows PowerShell
+#### Run in Windows PowerShell
 
 ```powershell
 wsl.exe --set-default Ubuntu
@@ -499,11 +497,11 @@ wsl.exe --set-default Ubuntu
 
 ---
 
-## Verify Docker Desktop Uses Linux Containers
+### Verify Docker Desktop Uses Linux Containers
 
 If the **WSL Integration** section does not appear in Docker Desktop:
 
-1. Open the Docker Desktop system tray menu
+1. Open the Docker Desktop system tray menu.
 2. Select:
 
 ```text
@@ -514,11 +512,11 @@ Docker Desktop must run in Linux container mode for ROS 2 and Autoware developme
 
 ---
 
-# Verify Docker Installation
+## Verify Docker Installation
 
 Open the Ubuntu WSL terminal.
 
-## Run inside Ubuntu (WSL)
+### Run inside Ubuntu (WSL)
 
 ```bash
 docker --version
@@ -532,9 +530,9 @@ Docker version XX.X.X
 
 ---
 
-# Verify Docker Container Execution
+## Verify Docker Container Execution
 
-## Run inside Ubuntu (WSL)
+### Run inside Ubuntu (WSL)
 
 ```bash
 docker run hello-world
@@ -554,17 +552,18 @@ This confirms:
 
 ---
 
+
 # 8. Visual Studio Code Setup
 
-# Install Visual Studio Code
+## Install Visual Studio Code
 
 Download and install Visual Studio Code from:
 
-[Visual Studio Code](https://code.visualstudio.com/download?utm_source=chatgpt.com)
+[Visual Studio Code](https://code.visualstudio.com/download)
 
 ---
 
-# Install Required VS Code Extensions
+## Install Required VS Code Extensions
 
 Install the following extensions inside Visual Studio Code.
 
@@ -575,7 +574,7 @@ Install the following extensions inside Visual Studio Code.
 
 ---
 
-## Optional Extensions
+### Optional Extensions
 
 The following extensions are recommended for improved development workflows.
 
@@ -588,67 +587,175 @@ The following extensions are recommended for improved development workflows.
 
 ---
 
-# Configure VS Code WSL Integration
+# 9. Autoware Workspace and Development Environment Setup
+
+## Clone the Autoware Repository
 
 Open the Ubuntu WSL terminal.
 
-## Run inside Ubuntu (WSL)
-
-```bash
-code .
-```
-
-This command opens the current WSL directory directly inside Visual Studio Code.
-
----
-
-## Verify VS Code CLI Availability
-
-If the `code` command is unavailable:
-
-1. Open Visual Studio Code
-2. Install the WSL extension
-3. Reopen the Ubuntu terminal
-
-Verify installation:
-
-```bash
-code --version
-```
-
-Expected output should display the installed VS Code version.
-
----
-
-# 9. Autoware Dev Container Setup
-
-# Clone Autoware Repository
-
-Open the Ubuntu WSL terminal.
-
-## Run inside Ubuntu (WSL)
+### Run inside Ubuntu (WSL)
 
 ```bash
 cd ~
 git clone https://github.com/autowarefoundation/autoware.git
 cd autoware
+git checkout 1.8.0
 ```
 
 ---
 
-# Open the Workspace in VS Code
+## Install Ansible
 
-## Run inside Ubuntu (WSL)
+Autoware uses Ansible to automate dependency installation and development environment configuration.
+
+### Run inside Ubuntu (WSL)
+
+```bash
+bash ansible/scripts/install-ansible.sh
+```
+
+This script installs:
+
+* Ansible
+* Required Python dependencies
+* Development environment tooling
+
+---
+
+## Install Required Ansible Collections
+
+### Run inside Ubuntu (WSL)
+
+```bash
+ansible-galaxy collection install -f -r ansible-galaxy-requirements.yaml
+```
+
+This command installs the required Ansible collections used by the Autoware setup system.
+
+---
+
+## Install Docker and Development Dependencies
+
+### Run inside Ubuntu (WSL)
+
+```bash
+ansible-playbook autoware.dev_env.install_docker
+```
+
+This process installs and configures:
+
+* Docker-related tooling
+* Development environment utilities
+* Required system dependencies
+* ROS development support packages
+
+---
+
+## Download Runtime Artifacts
+
+Autoware requires runtime artifacts that are not included directly in the repository.
+
+These artifacts include:
+
+* Machine learning models
+* Neural network parameters
+* Perception configuration files
+* Runtime calibration data
+
+Without these artifacts, certain Autoware modules may fail during launch.
+
+Example error:
+
+```text
+centerpoint_tiny_ml_package.param.yaml not found
+```
+
+---
+
+### Download Required Artifacts
+
+### Run inside Dev Container
+
+```bash
+ansible-playbook \
+/home/autoware/.ansible/collections/ansible_collections/autoware/dev_env/playbooks/download_artifacts.yaml \
+-e data_dir=/home/autoware/autoware_data \
+-e rosdistro=humble
+```
+
+The download process may require several minutes depending on:
+
+* Internet speed
+* Disk performance
+* Artifact repository availability
+
+---
+
+## Verify Runtime Artifact Installation
+
+### Run inside Dev Container
+
+```bash
+ls /home/autoware/autoware_data
+```
+
+Expected directories may include:
+
+```text
+map
+models
+perception
+```
+
+---
+
+## Set Up the Autoware Workspace
+
+Autoware uses a multi-repository workspace managed through `vcs`.
+
+The following steps create the workspace structure and import all required repositories.
+
+---
+
+### Create the Workspace Source Directory
+
+### Run inside Ubuntu (WSL)
+
+```bash
+mkdir -p src
+```
+
+---
+
+### Import Autoware Dependencies
+
+### Run inside Ubuntu (WSL)
+
+```bash
+vcs import src < repositories/autoware.repos
+```
+
+This command downloads all required Autoware repositories into the workspace.
+
+Depending on internet speed, the import process may require several minutes.
+
+---
+
+## Open the Workspace in VS Code
+
+After completing the dependency import process, open the Autoware workspace using Visual Studio Code.
+
+### Run inside Ubuntu (WSL)
 
 ```bash
 code .
 ```
 
-Visual Studio Code opens the Autoware workspace inside the WSL environment.
+This command opens the current WSL workspace directly inside Visual Studio Code.
 
 ---
 
-# Open Autoware in a Dev Container
+## Open Autoware in a Dev Container
 
 Inside Visual Studio Code:
 
@@ -666,7 +773,7 @@ Dev Containers: Reopen in Container
 
 ---
 
-# Select Dev Container Configuration
+## Select Dev Container Configuration
 
 Choose the development container appropriate for your system configuration.
 
@@ -676,35 +783,37 @@ Choose the development container appropriate for your system configuration.
 | universe-devel      | Full Autoware        | No          | CPU-only systems        |
 | universe-devel-cuda | Full Autoware + CUDA | Yes         | NVIDIA GPU + CARLA + AI |
 
+Visual Studio Code automatically initializes the development container environment.
+
 ---
 
-# Dev Container Initialization
+## Dev Container Initialization
 
 Visual Studio Code automatically performs the following operations:
 
-* builds the development container
-* installs ROS dependencies
-* configures development tools
-* mounts the workspace into Docker
+* Builds the development container
+* Installs ROS dependencies
+* Configures development tools
+* Mounts the workspace into Docker
 
 Initial container creation may require:
 
 * 20 to 60 minutes
-* multiple gigabytes of downloads
+* Multiple gigabytes of downloads
 
 Do not close Docker Desktop, WSL, or Visual Studio Code during initialization.
 
 ---
 
-# Verify Dev Container Environment
+## Verify Dev Container Environment
 
 After the Dev Container finishes initializing, open the VS Code integrated terminal.
 
 ---
 
-## Verify Workspace Location
+### Verify Workspace Location
 
-## Run inside Dev Container
+### Run inside Dev Container
 
 ```bash
 pwd
@@ -718,9 +827,21 @@ Expected output:
 
 ---
 
+## Update System Packages
+
+Open the VS Code integrated terminal after the Dev Container finishes initialization.
+
+### Run inside Dev Container
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+---
+
 ## Verify ROS 2 Installation
 
-## Run inside Dev Container
+### Run inside Dev Container
 
 ```bash
 ros2 --version
@@ -729,146 +850,41 @@ ros2 --version
 Successful output confirms:
 
 * ROS 2 is installed
-* the Dev Container initialized correctly
-* the Autoware development environment is operational
+* The Dev Container initialized correctly
+* The Autoware development environment is operational
 
 ---
 
+## Update rosdep Database
 
-# 10. Autoware Workspace Setup
+Autoware uses `rosdep` to automatically install ROS dependencies.
 
-# Install the Autoware Development Environment
-
-Open the Visual Studio Code integrated terminal inside the Dev Container.
-
-## Run inside Dev Container
+### Run inside Dev Container
 
 ```bash
-bash ansible/scripts/install-ansible.sh
-ansible-playbook autoware.dev_env.install_dev_env --skip-tags nvidia
+rosdep update
 ```
-
-This process:
-
-* installs Ansible dependencies
-* configures the Autoware development environment
-* installs required ROS tooling
-* installs build dependencies
-* prepares the development workspace
 
 ---
 
-## NVIDIA Driver Considerations
+## Install ROS Dependencies
 
-The following option is required for WSL2 + Docker environments:
-
-```text
---skip-tags nvidia
-```
-
-NVIDIA drivers must remain installed on the Windows host system rather than inside the Dev Container.
-
-GPU resources are exposed to the container through:
-
-* WSL2 GPU integration
-* Docker Desktop GPU support
-* Windows NVIDIA drivers
-
----
-
-# Configure Python Local Binary Path
-
-Some tooling is installed into:
-
-```text
-~/.local/bin
-```
-
-Add this directory to the shell `PATH`.
-
-## Run inside Dev Container
+### Run inside Dev Container
 
 ```bash
-echo 'export PATH=$HOME/.local/bin:$PATH' >> ~/.bashrc
-source ~/.bashrc
+rosdep install -y --from-paths src --ignore-src --rosdistro humble
 ```
+
+This command installs:
+
+* Missing ROS dependencies
+* Required system libraries
+* Development packages
+* ROS middleware dependencies
 
 ---
 
-## Verify Ansible Installation
-
-## Run inside Dev Container
-
-```bash
-ansible-playbook --version
-```
-
-Successful output confirms:
-
-* Ansible installed correctly
-* PATH configuration applied successfully
-
----
-
-# Download Runtime Artifacts
-
-Autoware requires runtime artifacts that are not included directly in the repository.
-
-These artifacts include:
-
-* machine learning models
-* neural network parameters
-* perception configuration files
-* runtime calibration data
-
-Without these artifacts, certain Autoware modules may fail during launch.
-
-Example error:
-
-```text
-centerpoint_tiny_ml_package.param.yaml not found
-```
-
----
-
-## Download Required Artifacts
-
-## Run inside Dev Container
-
-```bash
-ansible-playbook \
-/home/autoware/.ansible/collections/ansible_collections/autoware/dev_env/playbooks/download_artifacts.yaml \
--e data_dir=/home/autoware/autoware_data \
--e rosdistro=humble
-```
-
-The download process may require several minutes depending on:
-
-* internet speed
-* disk performance
-* artifact repository availability
-
----
-
-# Verify Runtime Artifact Installation
-
-## Run inside Dev Container
-
-```bash
-ls /home/autoware/autoware_data
-```
-
-Expected directories may include:
-
-```text
-map
-models
-perception
-```
-
----
-
-# Build Autoware
+# 10. Build Autoware
 
 Autoware uses `colcon` as the ROS 2 workspace build system.
 
@@ -876,20 +892,61 @@ Autoware uses `colcon` as the ROS 2 workspace build system.
 
 ## Recommended Stable Build Configuration
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
-colcon build --symlink-install --parallel-workers 1
+```bash id="y9igzd"
+MAKEFLAGS="-j1" colcon build \
+  --symlink-install \
+  --parallel-workers 1 \
+  --executor sequential \
+  --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
 ---
 
-# Build Configuration Overview
+## Build Configuration Overview
 
-| Parameter          | Description                                |
-| ------------------ | ------------------------------------------ |
-| --symlink-install  | Uses symbolic links for faster development |
-| --parallel-workers | Number of parallel build jobs              |
+| Parameter                  | Description                                  |
+| -------------------------- | -------------------------------------------- |
+| MAKEFLAGS="-j1"            | Forces compiler-level single-threaded builds |
+| --parallel-workers 1       | Limits package-level parallelism             |
+| --executor sequential      | Prevents parallel package execution          |
+| --symlink-install          | Uses symbolic links for development          |
+| -DCMAKE_BUILD_TYPE=Release | Enables optimized Release builds             |
+
+---
+
+## Why `MAKEFLAGS="-j1"` Is Important
+
+Even when using:
+
+```bash id="3w8w9f"
+--parallel-workers 1
+```
+
+Some packages may still internally create multiple compiler jobs during compilation.
+
+This can cause:
+
+* Sudden memory spikes
+* Docker instability
+* WSL2 out-of-memory crashes
+* Killed compiler processes
+* Random build failures
+
+The following option forces internal compiler jobs into single-threaded mode:
+
+```bash id="5m7nj3"
+MAKEFLAGS="-j1"
+```
+
+This significantly improves build stability on:
+
+* WSL2
+* Docker Desktop
+* Low-memory systems
+* Systems with 16 GB RAM
+* Systems with limited swap space
 
 ---
 
@@ -898,122 +955,174 @@ colcon build --symlink-install --parallel-workers 1
 Initial builds may require:
 
 * 30 minutes to several hours
-* significant CPU usage
-* high memory consumption
-* multiple gigabytes of storage
+* Significant CPU usage
+* High memory consumption
+* Multiple gigabytes of storage
 
 Build duration depends on:
 
 * CPU performance
-* available RAM
+* Available RAM
 * Docker resource allocation
-* storage speed
+* Storage speed
 
 ---
 
-# Build Completion Verification
+## Build Completion Verification
 
 A successful build ends with output similar to:
 
-```text
+```text id="o8isf3"
 Summary: X packages finished
 ```
 
 ---
 
+## Rebuild Failed Packages Only
+
+If the build fails during execution, rebuilding the entire workspace is usually unnecessary.
+
+You can rebuild only the failed package.
+
+Example failed package:
+
+```text id="clqzqf"
+eagleye_rt
+```
+
+---
+
+### Rebuild a Specific Failed Package
+
+### Run inside Dev Container
+
+```bash id="xfr0ae"
+MAKEFLAGS="-j1" colcon build \
+  --packages-select eagleye_rt \
+  --symlink-install \
+  --parallel-workers 1 \
+  --executor sequential \
+  --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
+---
+
+## Continue Remaining Packages After a Failure
+
+To continue building only the remaining unfinished packages:
+
+### Run inside Dev Container
+
+```bash id="m06ng6"
+MAKEFLAGS="-j1" colcon build \
+  --packages-skip-build-finished \
+  --symlink-install \
+  --parallel-workers 1 \
+  --executor sequential \
+  --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
+This command:
+
+* Skips already completed packages
+* Resumes the remaining build process
+* Reduces unnecessary rebuild time
+
+---
+
 ## Verify Installation Directories
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="v1g47k"
 ls install
 ```
 
 Successful output confirms that:
 
-* the build completed successfully
+* The build completed successfully
 * ROS packages were installed correctly
-* the workspace is ready for runtime usage
+* The workspace is ready for runtime usage
 
 ---
 
-# Configure ROS Environment Sourcing
+## Configure ROS Environment Sourcing
 
 ROS 2 workspaces must be sourced before ROS commands become available.
 
 ---
 
-## Source the Workspace Manually
+### Source the Workspace Manually
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="9jlwm7"
 source install/setup.bash
 ```
 
 This command configures:
 
 * ROS environment variables
-* executable paths
-* package discovery paths
-* workspace overlays
+* Executable paths
+* Package discovery paths
+* Workspace overlays
 * DDS middleware configuration
 
 ---
 
-# Configure Automatic Workspace Sourcing
+### Configure Automatic Workspace Sourcing
 
 Automatically source the workspace whenever a new terminal session opens.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="1qg8qm"
 echo "source /workspaces/autoware/install/setup.bash" >> ~/.bashrc
 ```
 
 Apply the updated shell configuration:
 
-```bash
+```bash id="llkg3f"
 source ~/.bashrc
 ```
 
 ---
 
-# Verify ROS Environment Availability
+## Verify ROS Environment Availability
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="shufr4"
 ros2 pkg list | head
 ```
 
 Successful output confirms:
 
-* the workspace is sourced correctly
+* The workspace is sourced correctly
 * ROS 2 packages are discoverable
-* the environment is operational
+* The environment is operational
 
 ---
 
-# Verify ROS 2 Communication
+## Verify ROS 2 Communication
 
 Open a second terminal inside the Dev Container.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="ztopj8"
 source install/setup.bash
 ```
 
 List ROS nodes:
 
-```bash
+```bash id="12h9dk"
 ros2 node list
 ```
 
 List ROS topics:
 
-```bash
+```bash id="g17dz1"
 ros2 topic list
 ```
 
@@ -1021,7 +1130,7 @@ At this stage, the output may be minimal because no major runtime systems are la
 
 ---
 
-# Workspace Directory Structure
+## Workspace Directory Structure
 
 The Autoware workspace contains several important directories.
 
@@ -1034,38 +1143,37 @@ The Autoware workspace contains several important directories.
 
 ---
 
-# Persistent Workspace Behavior
+## Persistent Workspace Behavior
 
 The Dev Container mounts the Autoware workspace into Docker-managed storage.
 
 Benefits include:
 
-* persistent source code
-* persistent build outputs
-* reproducible development environments
-* isolated dependency management
+* Persistent source code
+* Persistent build outputs
+* Reproducible development environments
+* Isolated dependency management
 
 Workspace data remains available across:
 
-* container restarts
+* Container restarts
 * Docker restarts
 * VS Code restarts
 
 ---
 
-
 # 11. RViz GUI Configuration
 
-# Overview
+## Overview
 
 RViz provides the primary visualization environment for:
 
 * ROS 2 topic visualization
-* point cloud rendering
-* map visualization
-* localization verification
-* trajectory visualization
-* autonomous driving debugging
+* Point cloud rendering
+* Map visualization
+* Localization verification
+* Trajectory visualization
+* Autonomous driving debugging
 
 Because Autoware runs inside:
 
@@ -1073,15 +1181,15 @@ Because Autoware runs inside:
 * Docker containers
 * VS Code Dev Containers
 
-graphical display forwarding must be configured correctly.
+Graphical display forwarding must be configured correctly.
 
 ---
 
-# GUI Forwarding Architecture
+## GUI Forwarding Architecture
 
 The graphical pipeline is organized as follows:
 
-```text
+```text id="sbyx1u"
 RViz (Docker Container)
         ↓
 Docker Networking
@@ -1095,15 +1203,15 @@ RViz Window on Windows Desktop
 
 ---
 
-# WSLg and X11 Considerations
+## WSLg and X11 Considerations
 
 Windows 11 includes built-in Linux GUI support through WSLg.
 
 However, some Docker container environments may still require:
 
 * X11 forwarding
-* external X servers
-* manual DISPLAY configuration
+* External X servers
+* Manual DISPLAY configuration
 
 This section configures a stable RViz environment compatible with:
 
@@ -1114,20 +1222,20 @@ This section configures a stable RViz environment compatible with:
 
 ---
 
-# Configure DISPLAY Environment Variable
+## Configure DISPLAY Environment Variable
 
 Open the VS Code integrated terminal inside the Dev Container.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="m2bjpd"
 export DISPLAY=host.docker.internal:0
 unset WAYLAND_DISPLAY
 ```
 
 ---
 
-## DISPLAY Configuration Overview
+### DISPLAY Configuration Overview
 
 | Variable        | Purpose                                  |
 | --------------- | ---------------------------------------- |
@@ -1136,27 +1244,27 @@ unset WAYLAND_DISPLAY
 
 ---
 
-# Verify DISPLAY Configuration
+## Verify DISPLAY Configuration
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="i2s9qn"
 echo $DISPLAY
 ```
 
 Expected output:
 
-```text
+```text id="m3x6hu"
 host.docker.internal:0
 ```
 
 ---
 
-# Launch RViz
+## Launch RViz
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="1q8v4h"
 rviz2
 ```
 
@@ -1164,13 +1272,13 @@ RViz initialization may require several seconds during first launch.
 
 ---
 
-# Expected RViz Startup Behavior
+## Expected RViz Startup Behavior
 
 A successful RViz startup should display:
 
-* the RViz graphical interface
+* The RViz graphical interface
 * 3D visualization panels
-* coordinate frames
+* Coordinate frames
 * ROS visualization tools
 * Autoware visualization plugins
 
@@ -1178,33 +1286,33 @@ The application window should appear directly on the Windows desktop.
 
 ---
 
-# Launch Autoware for Visualization Testing
+## Launch Autoware for Visualization Testing
 
 Open a second terminal inside the Dev Container.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="pzhpm5"
 source install/setup.bash
 ```
 
 Launch Autoware using the included sample map:
 
-```bash
+```bash id="gcejlwm"
 ros2 launch autoware_launch autoware.launch.xml \
 map_path:=/workspaces/autoware/install/autoware_test_utils/share/autoware_test_utils/test_map
 ```
 
 ---
 
-# Expected Autoware Launch Behavior
+## Expected Autoware Launch Behavior
 
 Successful startup should display:
 
 * ROS 2 node initialization
-* localization modules
-* planning modules
-* perception modules
+* Localization modules
+* Planning modules
+* Perception modules
 * DDS discovery messages
 * RViz-related topic publication
 
@@ -1212,21 +1320,21 @@ Initial startup may require several minutes depending on system performance.
 
 ---
 
-# Verify ROS 2 Communication
+## Verify ROS 2 Communication
 
 Open an additional terminal inside the Dev Container.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="7nqyzj"
 source install/setup.bash
 ```
 
 ---
 
-## List Active ROS Nodes
+### List Active ROS Nodes
 
-```bash
+```bash id="i4xvsa"
 ros2 node list
 ```
 
@@ -1234,29 +1342,29 @@ Expected output should include Autoware-related nodes.
 
 ---
 
-## List Active ROS Topics
+### List Active ROS Topics
 
-```bash
+```bash id="ab1o6j"
 ros2 topic list
 ```
 
 Expected output should include:
 
-* localization topics
-* planning topics
+* Localization topics
+* Planning topics
 * TF topics
 * RViz visualization topics
 
 ---
 
-# Initial RViz Configuration
+## Initial RViz Configuration
 
 After RViz launches successfully:
 
-1. Locate the **Global Options** panel
+1. Locate the **Global Options** panel.
 2. Set the **Fixed Frame** value to:
 
-```text
+```text id="pb6k34"
 map
 ```
 
@@ -1264,57 +1372,57 @@ This configures RViz to use the Autoware map coordinate frame.
 
 ---
 
-# Set Initial Vehicle Pose
+## Set Initial Vehicle Pose
 
 Inside RViz:
 
 1. Select:
 
-```text
+```text id="66w7r0"
 2D Pose Estimate
 ```
 
-2. Click on a valid road location
-3. Drag to define the vehicle heading direction
+2. Click on a valid road location.
+3. Drag to define the vehicle heading direction.
 
 This initializes the localization system.
 
 ---
 
-# Set Navigation Goal
+## Set Navigation Goal
 
 Inside RViz:
 
 1. Select:
 
-```text
+```text id="p5g1y7"
 2D Goal Pose
 ```
 
-2. Click a destination point on the map
+2. Click a destination point on the map.
 
 Autoware then generates:
 
-* route planning
-* trajectory planning
-* control commands
+* Route planning
+* Trajectory planning
+* Control commands
 
 ---
 
-# Verify Visualization Data
+## Verify Visualization Data
 
 The RViz environment should begin displaying:
 
-* map data
+* Map data
 * TF transforms
-* planned trajectories
-* localization markers
-* perception visualization
-* point cloud data
+* Planned trajectories
+* Localization markers
+* Perception visualization
+* Point cloud data
 
 ---
 
-# Current Runtime Limitations
+## Current Runtime Limitations
 
 At this stage, the environment provides:
 
@@ -1327,15 +1435,15 @@ At this stage, the environment provides:
 
 Vehicle motion is not yet available because:
 
-* no simulator is connected
-* no vehicle interface exists
-* no sensor streams are active
+* No simulator is connected
+* No vehicle interface exists
+* No sensor streams are active
 
 Full autonomous driving functionality requires CARLA integration.
 
 ---
 
-# Recommended Runtime Workflow
+## Recommended Runtime Workflow
 
 Recommended startup order for visualization testing:
 
@@ -1351,10 +1459,9 @@ Recommended startup order for visualization testing:
 
 ---
 
-
 # 12. CARLA Simulator Setup
 
-# Install CARLA Simulator
+## Install CARLA Simulator
 
 Download the Windows packaged release of CARLA from:
 
@@ -1371,13 +1478,13 @@ Download the Windows packaged release of CARLA from:
 
 ---
 
-# Extract CARLA
+## Extract CARLA
 
 Extract the downloaded CARLA archive to a directory with sufficient storage space.
 
 Example installation path:
 
-```text
+```text id="ctj1h6"
 C:\CARLA_0.9.15
 ```
 
@@ -1395,118 +1502,118 @@ The extracted directory contains several important components.
 
 ---
 
-# Launch CARLA Simulator
+## Launch CARLA Simulator
 
 Open Windows PowerShell.
 
 Navigate to the CARLA installation directory.
 
-## Run in Windows PowerShell
+### Run in Windows PowerShell
 
-```powershell
+```powershell id="j0g5ul"
 cd C:\CARLA_0.9.15
 ```
 
 Launch the simulator:
 
-```powershell
+```powershell id="g6egxk"
 .\CarlaUE4.exe
 ```
 
 ---
 
-# Expected CARLA Startup Behavior
+## Expected CARLA Startup Behavior
 
 Successful startup should display:
 
 * Unreal Engine rendering window
-* simulation environment
-* rendered map
-* simulator HUD
+* Simulation environment
+* Rendered map
+* Simulator HUD
 
 Initial startup may require several minutes depending on:
 
 * GPU performance
-* storage speed
-* shader compilation time
+* Storage speed
+* Shader compilation time
 
 ---
 
-# Verify GPU Utilization
+## Verify GPU Utilization
 
 Open Windows Task Manager.
 
 Navigate to:
 
-```text
+```text id="ny7ydr"
 Performance → GPU
 ```
 
 Verify:
 
-* active GPU utilization
-* increasing VRAM usage
-* active 3D rendering load
+* Active GPU utilization
+* Increasing VRAM usage
+* Active 3D rendering load
 
 ---
 
-# Spawn a Manual Vehicle
+## Spawn a Manual Vehicle
 
 Initially, the CARLA world may contain no active vehicles.
 
 Navigate to the CARLA Python examples directory.
 
-## Run in Windows PowerShell
+### Run in Windows PowerShell
 
-```powershell
+```powershell id="7vj3kh"
 cd PythonAPI\examples
 ```
 
 Spawn a controllable vehicle:
 
-```powershell
+```powershell id="s1g7lw"
 python manual_control.py
 ```
 
 This launches:
 
-* a controllable ego vehicle
-* a pygame control window
-* keyboard driving controls
+* A controllable ego vehicle
+* A pygame control window
+* Keyboard driving controls
 
 ---
 
-# Manual Control Script Overview
+## Manual Control Script Overview
 
 The `manual_control.py` script:
 
-* connects to CARLA
-* spawns a vehicle
-* attaches sensors
-* enables keyboard control
+* Connects to CARLA
+* Spawns a vehicle
+* Attaches sensors
+* Enables keyboard control
 
 This is useful for:
 
-* simulator validation
-* sensor testing
-* graphics verification
-* environment testing
+* Simulator validation
+* Sensor testing
+* Graphics verification
+* Environment testing
 
 ---
 
-# Verify CARLA Python Dependencies
+## Verify CARLA Python Dependencies
 
 If Python dependency errors occur, install the required packages.
 
-## Run in Windows PowerShell
+### Run in Windows PowerShell
 
-```powershell
+```powershell id="uj95xw"
 pip install pygame numpy
 ```
 
 ---
 
-# CARLA Networking Overview
+## CARLA Networking Overview
 
 The default CARLA networking configuration:
 
@@ -1521,20 +1628,20 @@ The CARLA ROS bridge communicates with the simulator through TCP networking.
 
 # 13. CARLA ROS Bridge Setup
 
-# Install CARLA ROS Bridge
+## Install CARLA ROS Bridge
 
 Open the VS Code integrated terminal inside the Dev Container.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="c0y9u2"
 cd ~
 git clone --recurse-submodules https://github.com/carla-simulator/ros-bridge.git
 ```
 
 ---
 
-# Version Compatibility Requirements
+## Version Compatibility Requirements
 
 CARLA simulator versions and ROS bridge branches must remain compatible.
 
@@ -1547,112 +1654,112 @@ Recommended combinations:
 
 Version mismatches may cause:
 
-* connection failures
-* sensor initialization failures
+* Connection failures
+* Sensor initialization failures
 * API incompatibilities
-* actor spawning failures
+* Actor spawning failures
 
 ---
 
-# Install ROS Bridge Dependencies
+## Install ROS Bridge Dependencies
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="7noynd"
 cd ~/ros-bridge
 ```
 
-Update rosdep:
+Update `rosdep`:
 
-```bash
+```bash id="p6zbjb"
 rosdep update
 ```
 
 Install dependencies:
 
-```bash
+```bash id="nq6txz"
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
 ---
 
-# Build CARLA ROS Bridge
+## Build CARLA ROS Bridge
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="dhl6ut"
 colcon build --symlink-install --parallel-workers 1
 ```
 
 ---
 
-# Source the ROS Bridge Workspace
+## Source the ROS Bridge Workspace
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="x7zv5i"
 source install/setup.bash
 ```
 
 This command exposes:
 
 * ROS bridge packages
-* launch files
+* Launch files
 * CARLA integration nodes
 * ROS topic interfaces
 
 ---
 
-# Start CARLA Before Launching the Bridge
+## Start CARLA Before Launching the Bridge
 
 Before launching the ROS bridge, ensure that:
 
-* the simulator is fully loaded
-* rendering is stable
-* the simulation environment is responsive
+* The simulator is fully loaded
+* Rendering is stable
+* The simulation environment is responsive
 
 ---
 
-# Launch CARLA ROS Bridge
+## Launch CARLA ROS Bridge
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="n0zq2t"
 ros2 launch carla_ros_bridge carla_ros_bridge.launch.py
 ```
 
 ---
 
-# Expected Bridge Startup Behavior
+## Expected Bridge Startup Behavior
 
 Successful startup should display:
 
 * CARLA connection established
-* sensor initialization
+* Sensor initialization
 * ROS topic publication
-* simulation clock synchronization
+* Simulation clock synchronization
 
 ---
 
-# Verify CARLA ROS Topics
+## Verify CARLA ROS Topics
 
 Open a second terminal inside the Dev Container.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="6w6b1g"
 source install/setup.bash
 ```
 
 List CARLA topics:
 
-```bash
+```bash id="6drw9u"
 ros2 topic list | grep carla
 ```
 
 Expected topics may include:
 
-```text
+```text id="2m0d8z"
 /carla/ego_vehicle/odometry
 /carla/ego_vehicle/lidar
 /carla/ego_vehicle/camera
@@ -1661,44 +1768,44 @@ Expected topics may include:
 
 ---
 
-# Verify Simulation Clock
+## Verify Simulation Clock
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="8g7o4i"
 ros2 topic echo /clock
 ```
 
 Expected behavior:
 
-* continuously updating timestamps
-* synchronized simulation time
+* Continuously updating timestamps
+* Synchronized simulation time
 
 ---
 
-# Spawn Ego Vehicle
+## Spawn Ego Vehicle
 
 If no ego vehicle is automatically created:
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="f3rvl2"
 ros2 launch carla_spawn_objects carla_example_ego_vehicle.launch.py
 ```
 
 ---
 
-# Verify Ego Vehicle Topics
+## Verify Ego Vehicle Topics
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="kzw5pd"
 ros2 topic list | grep ego_vehicle
 ```
 
 Expected topics may include:
 
-```text
+```text id="l5e1g8"
 /carla/ego_vehicle/vehicle_status
 /carla/ego_vehicle/odometry
 /carla/ego_vehicle/lidar
@@ -1708,11 +1815,11 @@ Expected topics may include:
 
 # 14. Autoware–CARLA Integration
 
-# Integrated Runtime Architecture
+## Integrated Runtime Architecture
 
 After successful integration, the runtime communication architecture becomes:
 
-```text
+```text id="n6v43o"
 CARLA
     ↓
 CARLA ROS Bridge
@@ -1734,26 +1841,26 @@ CARLA Vehicle
 
 ---
 
-# Connect CARLA to Autoware
+## Connect CARLA to Autoware
 
 Autoware now receives:
 
 * LiDAR data
-* camera streams
+* Camera streams
 * IMU data
-* odometry
+* Odometry
 * GNSS information
 
 These inputs are processed for:
 
-* localization
-* perception
-* planning
-* control
+* Localization
+* Perception
+* Planning
+* Control
 
 ---
 
-# Launch the Integrated Stack
+## Launch the Integrated Stack
 
 Ensure the following components are running simultaneously:
 
@@ -1766,62 +1873,62 @@ Ensure the following components are running simultaneously:
 
 ---
 
-# Engage Autoware
+## Engage Autoware
 
 Some configurations require explicit engagement before autonomous driving begins.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="a1pt5m"
 ros2 topic pub --once /autoware/engage autoware_auto_vehicle_msgs/msg/Engage "{engage: true}"
 ```
 
 ---
 
-# Autonomous Driving Workflow
+## Autonomous Driving Workflow
 
 Inside RViz:
 
-1. Set the initial vehicle pose
-2. Set a navigation destination
-3. Verify route generation
-4. Engage Autoware
-5. Observe autonomous vehicle motion inside CARLA
+1. Set the initial vehicle pose.
+2. Set a navigation destination.
+3. Verify route generation.
+4. Engage Autoware.
+5. Observe autonomous vehicle motion inside CARLA.
 
 ---
 
-# Verify Planning Output
+## Verify Planning Output
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="2fxq7m"
 ros2 topic echo /planning/scenario_planning/trajectory
 ```
 
 Expected behavior:
 
-* trajectory points continuously published
-* active planning updates
-* dynamic trajectory generation
+* Trajectory points continuously published
+* Active planning updates
+* Dynamic trajectory generation
 
 ---
 
-# Verify Sensor Data Availability
+## Verify Sensor Data Availability
 
 Verify that Autoware receives sensor streams from CARLA.
 
-## Run inside Dev Container
+### Run inside Dev Container
 
-```bash
+```bash id="a98c3h"
 ros2 topic list | grep carla
 ```
 
 Expected data sources include:
 
 * LiDAR topics
-* camera topics
+* Camera topics
 * IMU topics
-* odometry topics
-* vehicle status topics
+* Odometry topics
+* Vehicle status topics
 
 ---
