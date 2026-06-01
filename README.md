@@ -1465,7 +1465,7 @@ Recommended startup order for visualization testing:
 
 Download the Windows packaged release of CARLA from:
 
-[CARLA Simulator](https://carla.org/?utm_source=chatgpt.com)
+[CARLA Simulator](https://carla.org/)
 
 ---
 
